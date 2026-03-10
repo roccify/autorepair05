@@ -1,0 +1,168 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageBanner from '../components/PageBanner.astro';
+
+const team = [
+  { name: "Marcus Reid", role: "Lead Diagnostic Technician", img: "/images/team01.jpg" },
+  { name: "Angela Torres", role: "ASE Master Mechanic", img: "/images/team02.jpg" },
+  { name: "Derek Nguyen", role: "Transmission Specialist", img: "/images/team03.jpg" },
+  { name: "Sandra Park", role: "Service Advisor", img: "/images/team04.jpg" },
+];
+
+const certifications = [
+  "ASE Certification",
+  "California Bureau of Automotive Repair License",
+  "EPA Section 609 Certification",
+  "Factory-trained for domestic & import vehicles",
+];
+
+const values = [
+  { title: "Transparency", desc: "You see the inspection photos. You approve every repair. No surprises on your invoice." },
+  { title: "Efficiency", desc: "Same-day service for many repairs. We respect your time and your schedule." },
+  { title: "Expertise", desc: "ASE-certified technicians with experience on domestic and import vehicles." },
+  { title: "Honesty", desc: "We tell you what needs to be fixed now and what can wait — because that's how we'd want to be treated." },
+];
+---
+
+<MainLayout
+  title="About Us | Precision Auto Diagnostics & Repair Sacramento"
+  description="Sacramento's trusted ASE-certified auto repair shop since 2011. Learn about our team, certifications, and commitment to transparent service."
+>
+  <Header />
+  <PageBanner
+    title="About Us"
+    subtitle="Sacramento's trusted auto repair shop since 2011."
+    image="/images/banner02.jpg"
+  />
+
+  <!-- Origin story split -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+          <img src="/images/about01.jpg" alt="Precision Auto team at work" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-brand-navy/10"></div>
+        </div>
+        <div>
+          <div class="text-brand-yellow font-semibold text-sm uppercase tracking-widest mb-3">Our Story</div>
+          <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-5" style="font-family: 'Playfair Display', serif;">
+            Let us take care of all your mechanical needs.
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Precision Auto Diagnostics & Repair was founded in 2011 with a simple mission: provide Sacramento drivers with the kind of honest, professional auto repair they deserve — without the guesswork or inflated bills.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Our ASE-certified technicians use advanced diagnostic tools and real-time digital inspection reports to identify issues accurately. Before any work begins, you receive photos and a clear explanation of what needs attention.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            We serve daily drivers and small business fleets across Sacramento, Elk Grove, Citrus Heights, Rancho Cordova, and North Highlands.
+          </p>
+          <a href="/contact" class="inline-block bg-brand-navy text-white px-7 py-3 text-sm font-bold hover:bg-brand-navydark transition-colors rounded-sm">
+            Contact Our Team
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <section class="py-12 bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {[
+          { n: "15+", l: "Years in business" },
+          { n: "12", l: "ASE-certified techs" },
+          { n: "10k+", l: "Vehicles serviced" },
+          { n: "4.9★", l: "Average review" },
+        ].map(s => (
+          <div>
+            <div class="text-4xl font-black text-brand-yellow mb-2" style="font-family: 'Playfair Display', serif;">{s.n}</div>
+            <div class="text-sm text-gray-400 uppercase tracking-wide">{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-black text-gray-900 mb-3" style="font-family: 'Playfair Display', serif;">Our Core Values</h2>
+        <p class="text-gray-500">What drives us every day at Precision Auto.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((v, i) => (
+          <div class="bg-white p-8 border border-gray-200 hover:border-brand-yellow transition-colors group">
+            <div class="w-10 h-10 bg-brand-navy group-hover:bg-brand-yellow transition-colors rounded-full flex items-center justify-center mb-4">
+              <span class="text-white group-hover:text-brand-navy font-bold text-sm">{i + 1}</span>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2" style="font-family: 'Playfair Display', serif;">{v.title}</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team section (matches screenshot 5 - 4 team members in 2x2 grid) -->
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="text-brand-yellow text-sm uppercase tracking-widest font-semibold mb-2">Meet the experts</div>
+        <h2 class="text-3xl font-black text-gray-900" style="font-family: 'Playfair Display', serif;">Team members</h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {team.map(member => (
+          <div class="group text-center">
+            <div class="relative overflow-hidden mb-4" style="aspect-ratio:3/4;">
+              <img src={member.img} alt={member.name} class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/20 transition-colors"></div>
+            </div>
+            <h3 class="font-bold text-gray-900 text-sm" style="font-family: 'Playfair Display', serif;">{member.name}</h3>
+            <p class="text-gray-500 text-xs mt-1">{member.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="py-16 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-black text-gray-900 mb-5" style="font-family: 'Playfair Display', serif;">Credentials & Certifications</h2>
+          <p class="text-gray-600 leading-relaxed mb-6">Every technician at Precision Auto holds industry-recognized certifications. We follow manufacturer-recommended procedures and use OEM or equivalent parts so your warranty remains intact.</p>
+          <ul class="space-y-3">
+            {certifications.map(c => (
+              <li class="flex items-center gap-3 text-sm text-gray-700">
+                <span class="w-6 h-6 bg-brand-yellow rounded-full flex items-center justify-center text-brand-navy font-bold text-xs flex-shrink-0">✓</span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+          <img src="/images/about02.jpg" alt="Certified auto repair Sacramento" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-brand-navy text-white text-center">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      <h2 class="text-3xl font-black mb-4" style="font-family: 'Playfair Display', serif;">Trust your vehicle to Sacramento's best.</h2>
+      <p class="text-gray-300 mb-8">ASE-certified mechanics, transparent pricing, same-day service available.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="bg-brand-yellow text-brand-navy font-bold px-8 py-3 hover:bg-brand-yellowdark transition-colors">Request Service</a>
+        <a href="/services" class="border-2 border-white text-white font-bold px-8 py-3 hover:bg-white hover:text-brand-navy transition-colors">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</MainLayout>

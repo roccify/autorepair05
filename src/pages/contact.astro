@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+
+<MainLayout
+  title="Contact Us | Precision Auto Diagnostics & Repair Sacramento"
+  description="Schedule auto repair in Sacramento. Call +1 (916) 927-4126 or use our online form. Located at 3250 Auburn Blvd, Sacramento, CA 95821."
+>
+  <Header />
+  <PageBanner
+    title="Contact Us"
+    subtitle="Request service or ask us anything about your vehicle."
+    image="/images/banner01.jpg"
+  />
+
+  <!-- Main contact section - matches screenshot 7 with image left / form right -->
+  <section class="py-16 lg:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <!-- Left: image + contact info -->
+        <div>
+          <div class="relative overflow-hidden rounded-sm mb-8" style="aspect-ratio:4/3;">
+            <img src="/images/contact01.jpg" alt="Precision Auto repair shop Sacramento" class="w-full h-full object-cover" />
+          </div>
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-navy text-white rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-gray-900 text-sm mb-1">Phone</div>
+                <a href="tel:+19169274126" class="text-brand-navy hover:text-brand-yellow transition-colors font-semibold">+1 (916) 927-4126</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-navy text-white rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-gray-900 text-sm mb-1">Email</div>
+                <a href="mailto:info@precisionautorepairca.com" class="text-brand-navy hover:text-brand-yellow transition-colors font-semibold text-sm">info@precisionautorepairca.com</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-navy text-white rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-gray-900 text-sm mb-1">Address</div>
+                <p class="text-gray-600 text-sm">3250 Auburn Blvd<br />Sacramento, CA 95821</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=3250+Auburn+Blvd+Sacramento+CA+95821"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-block mt-2 text-xs font-bold text-white bg-brand-navy px-3 py-1.5 hover:bg-brand-yellow hover:text-brand-navy transition-colors"
+                >
+                  Get Directions
+                </a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-brand-navy text-white rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-gray-900 text-sm mb-1">Hours</div>
+                <p class="text-gray-600 text-sm">Monday – Friday: 8:00 AM – 5:00 PM</p>
+                <p class="text-gray-600 text-sm">Saturday – Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: appointment form (matches screenshot 7) -->
+        <div class="bg-white border border-gray-200 p-8 lg:p-10">
+          <h2 class="text-3xl font-black text-gray-900 mb-2" style="font-family: 'Playfair Display', serif;">
+            Set up an appointment.
+          </h2>
+          <div class="w-12 h-1 bg-brand-yellow mb-4"></div>
+          <p class="text-gray-500 text-sm mb-8">Fill out the form and our team will contact you to confirm your appointment.</p>
+
+          <form action="https://formsubmit.co/roccify@gmail.com" method="POST" class="space-y-4">
+            <input type="hidden" name="_subject" value="Service Request - Precision Auto Sacramento" />
+            <input type="hidden" name="_next" value="/thank-you" />
+            <input type="hidden" name="_captcha" value="false" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Name *</label>
+                <input type="text" name="name" placeholder="Name" required
+                  class="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Email *</label>
+                <input type="email" name="email" placeholder="Email" required
+                  class="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Phone number</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                  </svg>
+                </span>
+                <input type="tel" name="phone" placeholder="Phone number"
+                  class="w-full border border-gray-300 pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-brand-navy" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Message</label>
+              <textarea name="message" placeholder="Describe your vehicle issue or service needed ..." rows="4"
+                class="w-full border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:border-brand-navy resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-brand-navy text-white font-bold py-4 text-sm hover:bg-brand-yellow hover:text-brand-navy transition-colors">
+              Get an appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="py-12 bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Proudly Serving Sacramento and Surrounding Areas</h3>
+      <p class="text-gray-300 text-sm">Sacramento · Elk Grove · Citrus Heights · Rancho Cordova · North Highlands</p>
+    </div>
+  </section>
+
+  <Footer />
+</MainLayout>

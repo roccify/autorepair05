@@ -1,0 +1,324 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const services = [
+  {
+    name: "Brake Repair & Replacement",
+    desc: "Complete brake inspections, pad and rotor replacement, and system repairs to restore safe stopping performance.",
+    icon: "🛑",
+    href: "/services#brakes",
+    img: "/images/service01.jpg"
+  },
+  {
+    name: "Engine Diagnostics",
+    desc: "Modern scan tools and testing procedures to diagnose check engine lights and performance issues.",
+    icon: "🔧",
+    href: "/services#engine",
+    img: "/images/service02.jpg"
+  },
+  {
+    name: "Transmission Service & Repair",
+    desc: "Fluid service, diagnostics, and repairs that help maintain smooth shifting and transmission reliability.",
+    icon: "⚙️",
+    href: "/services#transmission",
+    img: "/images/service03.jpg"
+  },
+  {
+    name: "Air Conditioning & Heating",
+    desc: "Restore cold air in summer and reliable heating in winter with professional HVAC service.",
+    icon: "❄️",
+    href: "/services#ac",
+    img: "/images/service04.jpg"
+  },
+  {
+    name: "Suspension & Steering Repair",
+    desc: "Improve handling, comfort, and tire life with professional suspension and steering service.",
+    icon: "🚗",
+    href: "/services#suspension",
+    img: "/images/service05.jpg"
+  },
+  {
+    name: "Oil Change & Preventative Maintenance",
+    desc: "Regular oil changes and multi-point inspections that help prevent costly breakdowns.",
+    icon: "🛢️",
+    href: "/services#oil",
+    img: "/images/service06.jpg"
+  },
+];
+
+const stats = [
+  { number: "15+", label: "Years of experience" },
+  { number: "12", label: "Certified technicians" },
+  { number: "10k+", label: "Vehicles serviced" },
+  { number: "4.9★", label: "Average review" },
+];
+
+const features = [
+  { title: "Digital Inspections", desc: "Real-time vehicle inspection reports with photos sent directly to you." },
+  { title: "Transparent Pricing", desc: "No surprise charges. We show you exactly what needs to be done before we start." },
+  { title: "ASE-Certified Techs", desc: "Our mechanics hold ASE certifications and follow manufacturer-recommended procedures." },
+  { title: "Same-Day Service", desc: "Many common repairs completed the same day so you're not left without your vehicle." },
+];
+
+const testimonials = [
+  { text: "Brought my truck in for a brake job. They sent me photos of everything during the inspection and had it done same day. Honest, fast, and priced right.", name: "David R.", city: "Sacramento, CA" },
+  { text: "Finally found a shop that doesn't try to upsell you on things you don't need. Check engine light was fixed quickly, and they explained everything clearly.", name: "Maria L.", city: "Elk Grove, CA" },
+  { text: "My fleet of three vans goes to Precision Auto exclusively. They keep detailed records and always get us back on the road fast. Highly recommend.", name: "Jason T.", city: "Rancho Cordova, CA" },
+];
+---
+
+<MainLayout title="Precision Auto Diagnostics & Repair | Sacramento, CA">
+  <Header />
+
+  <!-- ===== HERO ===== -->
+  <section class="relative bg-brand-navy overflow-hidden" style="min-height: 560px;">
+    <!-- Background image right side -->
+    <div class="absolute right-0 top-0 bottom-0 w-full lg:w-2/3">
+      <img src="/images/hero01.jpg" alt="Auto mechanic working on vehicle" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/80 to-brand-navy/20"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 z-10">
+      <div class="max-w-xl">
+        <div class="text-brand-yellow font-semibold text-sm uppercase tracking-widest mb-3">Welcome to Precision Auto</div>
+        <h1 class="text-4xl lg:text-6xl font-black text-white leading-tight mb-6" style="font-family: 'Playfair Display', serif;">
+          ASE-Certified mechanics you can trust.
+        </h1>
+        <p class="text-gray-300 text-lg mb-8 max-w-md">Transparent diagnostics and dependable repairs for Sacramento drivers since 2011.</p>
+        <div class="flex flex-wrap gap-4 items-center">
+          <a href="/contact" class="bg-white text-brand-navy font-bold px-7 py-3 hover:bg-brand-yellow transition-colors rounded-sm text-sm">
+            Request Service
+          </a>
+          <a href="/services" class="flex items-center gap-2 text-white hover:text-brand-yellow transition-colors text-sm font-semibold">
+            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">▶</span>
+            View Our Services
+          </a>
+        </div>
+        <!-- Quick call CTA -->
+        <div class="flex items-center gap-3 mt-8">
+          <div class="w-10 h-10 rounded-full bg-brand-yellow/20 border border-brand-yellow flex items-center justify-center">
+            <svg class="w-5 h-5 text-brand-yellow" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400">Got a question about your vehicle?</div>
+            <a href="tel:+19169274126" class="text-white font-bold hover:text-brand-yellow transition-colors text-sm">Call us +1 (916) 927-4126</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom appointment bar -->
+    <div class="absolute bottom-0 left-0 right-0 bg-brand-yellow/95 py-3 z-10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center gap-3">
+        <input type="text" placeholder="Your Name" class="flex-1 px-4 py-2 text-sm text-gray-800 bg-white/90 focus:outline-none" />
+        <input type="email" placeholder="Email Address" class="flex-1 px-4 py-2 text-sm text-gray-800 bg-white/90 focus:outline-none" />
+        <a href="/contact" class="bg-brand-navy text-white px-6 py-2 text-sm font-bold hover:bg-brand-navydark transition-colors whitespace-nowrap">
+          Book appointment
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO SPLIT SECTION ===== -->
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-5" style="font-family: 'Playfair Display', serif;">
+            We strive for excellence in everything we do.
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Precision Auto Diagnostics & Repair is Sacramento's trusted ASE-certified auto repair shop. Since 2011, we've combined advanced diagnostic technology with clear communication and fair pricing to keep your vehicle running safely and efficiently.
+          </p>
+          <a href="/about" class="inline-block bg-brand-navy text-white px-7 py-3 text-sm font-bold hover:bg-brand-navydark transition-colors rounded-sm">
+            Learn more about us
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+            <img src="/images/about01.jpg" alt="ASE-certified mechanic" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <div class="absolute bottom-0 left-0 right-0 bg-brand-navy/80 text-white text-xs font-semibold px-3 py-2">Certified Technicians</div>
+          </div>
+          <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+            <img src="/images/about02.jpg" alt="Modern diagnostic equipment" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <div class="absolute bottom-0 left-0 right-0 bg-brand-navy/80 text-white text-xs font-semibold px-3 py-2">Best Price Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <section class="py-12 border-t border-b border-gray-200 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        {stats.map(stat => (
+          <div>
+            <div class="text-4xl lg:text-5xl font-black text-brand-navy mb-2" style="font-family: 'Playfair Display', serif;">{stat.number}</div>
+            <div class="text-sm text-gray-500 font-medium uppercase tracking-wide">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="py-16 lg:py-20 bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <div class="flex justify-center gap-1 mb-3 text-brand-yellow text-2xl">★★★★★</div>
+        <h2 class="text-3xl font-black" style="font-family: 'Playfair Display', serif;">Average 5-star reviews</h2>
+        <p class="text-gray-400 mt-2">Based on hundreds of satisfied customers</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {testimonials.map(t => (
+          <div class="bg-white/10 border border-white/20 p-6 rounded-sm hover:bg-white/15 transition-colors">
+            <div class="text-brand-yellow mb-3 text-sm">★★★★★</div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
+            <div class="flex items-center gap-3 border-t border-white/20 pt-4">
+              <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center text-brand-navy font-bold text-xs">
+                {t.name[0]}
+              </div>
+              <div>
+                <div class="font-semibold text-sm">{t.name}</div>
+                <div class="text-gray-400 text-xs">{t.city}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4" style="font-family: 'Playfair Display', serif;">
+          Take care of your car — and your car will take care of you.
+        </h2>
+        <p class="text-gray-500 max-w-2xl mx-auto">Professional auto repair services for Sacramento drivers and fleet operators. ASE-certified, transparent, and efficient.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {services.map(service => (
+          <div class="group border border-gray-200 hover:border-brand-yellow transition-colors overflow-hidden flex flex-col">
+            <div class="relative overflow-hidden" style="aspect-ratio:16/9;">
+              <img src={service.img} alt={service.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-brand-navy/10 transition-colors"></div>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-gray-900 mb-2" style="font-family: 'Playfair Display', serif;">{service.name}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">{service.desc}</p>
+              <a href={service.href} class="inline-block bg-brand-navy text-white text-xs font-bold px-5 py-2 hover:bg-brand-yellow hover:text-brand-navy transition-colors self-start">
+                About this service
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DARK CTA SECTION ===== -->
+  <section class="relative py-20 lg:py-28 overflow-hidden">
+    <img src="/images/cta01.jpg" alt="Mechanic at work" class="absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="absolute inset-0 bg-brand-navy/85"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left: inset photo + button -->
+        <div class="relative">
+          <div class="relative overflow-hidden" style="max-width:380px; aspect-ratio:4/3;">
+            <img src="/images/cta02.jpg" alt="Auto repair shop Sacramento" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-4 left-0">
+            <a href="/services#faq" class="flex items-center gap-3 bg-brand-navy border border-brand-yellow text-white px-6 py-3 text-sm font-semibold hover:bg-brand-yellow hover:text-brand-navy transition-colors">
+              <span class="w-6 h-6 bg-brand-yellow text-brand-navy rounded-full flex items-center justify-center text-xs font-bold">▶</span>
+              Frequently asked questions
+            </a>
+          </div>
+        </div>
+        <!-- Right: headline + CTA -->
+        <div class="text-white">
+          <div class="text-brand-yellow text-sm uppercase tracking-widest mb-3 font-semibold">Welcome to Precision Auto</div>
+          <h2 class="text-4xl lg:text-5xl font-black mb-6 leading-tight" style="font-family: 'Playfair Display', serif;">
+            We strive for excellence in everything we do.
+          </h2>
+          <p class="text-gray-300 mb-8">Our ASE-certified team provides honest diagnostics and reliable repairs so Sacramento drivers can stay safe on the road.</p>
+          <a href="/contact" class="inline-block border-2 border-white text-white px-7 py-3 text-sm font-bold hover:bg-white hover:text-brand-navy transition-colors rounded-sm">
+            Request Service
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES GRID ===== -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
+        {features.map((f, i) => (
+          <div class={`p-8 flex flex-col items-start gap-4 border border-gray-200 hover:bg-brand-navy hover:text-white transition-all duration-300 group cursor-default ${i % 2 === 0 ? 'bg-brand-navy text-white' : 'bg-white text-gray-900'}`}>
+            <div class={`w-12 h-12 rounded-full flex items-center justify-center ${i % 2 === 0 ? 'bg-brand-yellow' : 'bg-brand-navy'}`}>
+              <svg class={`w-6 h-6 ${i % 2 === 0 ? 'text-brand-navy' : 'text-white'}`} fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-base" style="font-family: 'Playfair Display', serif;">{f.title}</h3>
+            <p class={`text-sm leading-relaxed ${i % 2 === 0 ? 'text-gray-300' : 'text-gray-600'} group-hover:text-gray-300`}>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNER LOGOS ===== -->
+  <section class="py-12 border-t border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12 opacity-60 grayscale hover:grayscale-0 transition-all">
+        <div class="text-brand-navy font-black text-lg border-2 border-current px-4 py-2">CLASSIC GARAGE</div>
+        <div class="text-brand-navy font-black text-lg border-2 border-current px-4 py-2">SPORT GARAGE</div>
+        <div class="text-brand-yellow font-black text-lg border-2 border-current px-4 py-2">AutoColor</div>
+        <div class="text-brand-navy font-black text-lg border-2 border-current px-4 py-2">CAR SERVICE</div>
+        <div class="text-gray-800 font-black text-lg border-2 border-current px-4 py-2">GARAGE ★★★★★</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US SPLIT ===== -->
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-5" style="font-family: 'Playfair Display', serif;">
+            Precision diagnostics. Dependable repairs. Clear communication.
+          </h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            We use professional-grade diagnostic scanners and tools to identify the exact problem before we recommend any repair. You receive a digital inspection report with photos so you can see exactly what our technicians see.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Whether you drive a daily commuter or manage a small fleet, Precision Auto delivers consistent quality and efficient turnaround times.
+          </p>
+          <a href="/about" class="inline-block bg-brand-navy text-white px-7 py-3 text-sm font-bold hover:bg-brand-navydark transition-colors rounded-sm">
+            Learn more about us
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+            <img src="/images/why01.jpg" alt="Mechanic inspecting vehicle" class="w-full h-full object-cover" />
+            <div class="absolute bottom-0 left-0 right-0 bg-brand-yellow py-2 px-3 text-brand-navy font-bold text-xs">Your local mechanics</div>
+          </div>
+          <div class="relative overflow-hidden rounded-sm" style="aspect-ratio:4/3;">
+            <img src="/images/why02.jpg" alt="Auto repair Sacramento" class="w-full h-full object-cover" />
+            <div class="absolute bottom-0 left-0 right-0 bg-brand-yellow py-2 px-3 text-brand-navy font-bold text-xs">Honest price guaranteed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</MainLayout>

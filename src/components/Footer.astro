@@ -1,0 +1,68 @@
+---
+const currentYear = new Date().getFullYear();
+---
+<!-- FOOTER -->
+<footer class="relative bg-brand-navy text-white overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-3">
+    <!-- Left: mechanic image -->
+    <div class="relative hidden lg:block min-h-80">
+      <img src="/images/footer01.jpg" alt="Precision Auto mechanic" class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-brand-navy/20"></div>
+    </div>
+
+    <!-- Middle: brand info -->
+    <div class="px-10 py-14 flex flex-col justify-center">
+      <div class="flex items-center gap-2 mb-4">
+        <svg class="w-8 h-8 text-brand-yellow" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        </svg>
+        <span class="text-xl font-bold" style="font-family: 'Playfair Display', serif;">Precision Auto</span>
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-6 border-b border-gray-600 pb-6">
+        Sacramento's trusted ASE-certified auto repair shop. Modern diagnostics, transparent pricing, and dependable repairs for daily drivers and fleet vehicles since 2011.
+      </p>
+      <div class="flex gap-6 text-sm mb-6">
+        <a href="/about" class="hover:text-brand-yellow transition-colors">Our team</a>
+        <a href="/contact#faq" class="hover:text-brand-yellow transition-colors text-brand-yellow">F.A.Q</a>
+        <a href="/contact" class="hover:text-brand-yellow transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-2 text-brand-yellow text-sm">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+        </svg>
+        <span>Opening hours : <strong>Mon–Fri 8h–17h</strong></span>
+      </div>
+    </div>
+
+    <!-- Right: quick contact form -->
+    <div class="bg-brand-navydark px-8 py-14 flex flex-col justify-center">
+      <h3 class="text-lg font-bold mb-6" style="font-family: 'Playfair Display', serif;">Request Service</h3>
+      <form action="https://formsubmit.co/roccify@gmail.com" method="POST" class="flex flex-col gap-3">
+        <input type="hidden" name="_subject" value="New Service Request - Precision Auto" />
+        <input type="hidden" name="_next" value="/thank-you" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="name" placeholder="Your name ... *" required
+          class="bg-brand-navy border border-gray-600 px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-yellow" />
+        <input type="email" name="email" placeholder="Insert your email ... *" required
+          class="bg-brand-navy border border-gray-600 px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-yellow" />
+        <input type="tel" name="phone" placeholder="Phone number"
+          class="bg-brand-navy border border-gray-600 px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-yellow" />
+        <textarea name="message" placeholder="Describe your issue ..." rows="3"
+          class="bg-brand-navy border border-gray-600 px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-yellow resize-none"></textarea>
+        <button type="submit"
+          class="bg-brand-yellow text-gray-900 font-bold py-3 px-6 text-sm hover:bg-brand-yellowdark transition-colors mt-1">
+          Get an appointment
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Copyright bar -->
+  <div class="bg-black/40 py-3 text-center text-xs text-gray-400 border-t border-gray-700">
+    <p>
+      &copy; {currentYear} Precision Auto Diagnostics &amp; Repair. All rights reserved.
+      &nbsp;|&nbsp;
+      <a href="https://www.siteforgeonline.com" target="_blank" rel="noopener" class="hover:text-brand-yellow transition-colors">Website by SiteForge</a>
+    </p>
+  </div>
+</footer>
